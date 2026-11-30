@@ -1,5 +1,5 @@
--- Version 1.0
--- 11/02/2026
+-- Version 1.1
+-- 11/29/2026
 
 mp.set_property("osc", "no")
 if mp.get_script_name() ~= "osc" then
@@ -152,7 +152,8 @@ local thumbfast = {
 local window_control_box_width = 80
 local tick_delay = 0.03
 
-local is_december = os.date("*t").month == 12
+local date = os.date("*t")
+local is_december = date.month == 12 or (date.month == 11 and date.day - (date.wday - 6) % 7 >= 23)
 
 function kill_animation()
 	state.anistart = nil
